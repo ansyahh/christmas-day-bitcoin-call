@@ -27,6 +27,12 @@ def main() -> None:
         raise SystemExit("entry text is %d characters, over the 800 limit" % len(ENTRY))
     if "\n" in ENTRY or "\r" in ENTRY:
         raise SystemExit("entry text must be a single block of text")
+    # The bounty requires a concrete Christmas Day price call: one headline
+    # price, a range, and a stated confidence. Refuse to write an entry that
+    # hedges its way out of committing to all three.
+    for marker in ("Call: $", "range $", "confidence "):
+        if marker not in ENTRY:
+            raise SystemExit("entry text is missing required call element: %s" % marker)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")

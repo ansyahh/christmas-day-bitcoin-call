@@ -14,7 +14,7 @@ The outlook is built from checkable facts, not mood: the live price and the size
 
 ## The entry
 
-`main.py` writes the outlook to `/output/entry.txt` (719 characters, inside the bounty's 1–800 limit). Run it with Python 3.8+ (standard library only):
+`main.py` writes the outlook to `/output/entry.txt` (719 characters, inside the bounty's 1–800 limit) and refuses to write it unless the text carries all three parts of the call — a headline price, a range, and a stated confidence. Run it with Python 3.8+ (standard library only):
 
 ```sh
 python3 main.py
